@@ -257,8 +257,8 @@ describe('CF-Server-Monitor Glyphscape compliance', () => {
     const names = getCfsmCarriers({ node_1_name: 'Node 1', node_2_name: 'Osaka' }).map((c) => c.name)
     expect(names.slice(4)).toEqual(['节点 1', 'Osaka', '节点 3', '节点 4'])
 
-    // TW: the CN flag, as the hub's own frontend shows it, and the theme's own name.
-    expect(['TW', 'tw', 'HK', 'JP'].map(flagFile)).toEqual(['cn', 'cn', 'hk', 'jp'])
+    // TW: its own flag file, and the theme's own name.
+    expect(['TW', 'tw', 'HK', 'JP'].map(flagFile)).toEqual(['tw', 'tw', 'hk', 'jp'])
     expect(countryName('TW')).toBe('中国台湾')
     expect(countryName('tw')).toBe('中国台湾')
 
