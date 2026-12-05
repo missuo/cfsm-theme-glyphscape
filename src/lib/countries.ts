@@ -73,7 +73,7 @@ const NAMES = new Map<Lang, Intl.DisplayNames | null>()
 const LOCALE: Record<Lang, string> = { zh: "zh-CN", "zh-TW": "zh-TW", en: "en" }
 
 /** Region names this theme words itself rather than taking the browser's. */
-const OWN_NAMES: Record<string, string> = { TW: tk("中国台湾") }
+const OWN_NAMES: Record<string, string> = { TW: tk("台湾") }
 
 /** The country's name in the UI language, or the code itself where the browser has none. */
 export function countryName(code: string): string {

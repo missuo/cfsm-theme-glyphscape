@@ -259,8 +259,8 @@ describe('CF-Server-Monitor Glyphscape compliance', () => {
 
     // TW: its own flag file, and the theme's own name.
     expect(['TW', 'tw', 'HK', 'JP'].map(flagFile)).toEqual(['tw', 'tw', 'hk', 'jp'])
-    expect(countryName('TW')).toBe('中国台湾')
-    expect(countryName('tw')).toBe('中国台湾')
+    expect(countryName('TW')).toBe('台湾')
+    expect(countryName('tw')).toBe('台湾')
 
     // OS logos: the hub's /os-icons files, picked by the hub's keyword table.
     expect([

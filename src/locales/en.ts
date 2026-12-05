@@ -67,7 +67,7 @@ const en: Record<string, string> = {
   "离线": "Offline",
   "离线 {v}": "Offline {v}",
   "最后上报 {v}": "Last seen {v}",
-  "中国台湾": "Taiwan, China",
+  "台湾": "Taiwan",
   "未接入": "Not connected",
   "已运行 {v}": "Up {v}",
   "台在线": "online",
