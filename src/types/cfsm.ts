@@ -43,6 +43,8 @@ export interface Server {
   name: string
   server_group: string
   tags: string
+  /** Purchase link (Sa3ura/missuo hub forks); absent on upstream hubs. */
+  aff_url?: string
   price: string
   billing_cycle: string
   auto_renewal: '0' | '1' | string

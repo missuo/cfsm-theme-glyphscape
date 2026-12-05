@@ -173,6 +173,17 @@ export const TagIcon = memo(function TagIcon(p: Props) {
   )
 })
 
+/** A cart, for a link to buy the same plan. */
+export const CartIcon = memo(function CartIcon(p: Props) {
+  return (
+    <Icon {...p}>
+      <path d="M3.5 4.5h2.1l2.2 10.2c.1.6.7 1 1.3 1h8.1c.6 0 1.1-.4 1.3-1l1.6-6.6H6.6" />
+      <Dot x={9.6} y={19.2} r={1.3} />
+      <Dot x={16.9} y={19.2} r={1.3} />
+    </Icon>
+  )
+})
+
 /** A lens. */
 export const SearchIcon = memo(function SearchIcon(p: Props) {
   return (

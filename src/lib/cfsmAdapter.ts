@@ -149,6 +149,18 @@ export function normalizeExpireDate(raw?: string | null): string | null {
   return d.toISOString().slice(0, 10)
 }
 
+/** A purchase link the card may open: only an absolute http(s) URL, anything else is none. */
+export function parseAffUrl(value?: string): string {
+  const raw = String(value ?? '').trim()
+  if (!raw) return ''
+  try {
+    const url = new URL(raw)
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : ''
+  } catch {
+    return ''
+  }
+}
+
 export function parseTags(tags?: string): string[] {
   if (!tags) return []
   return String(tags)
@@ -234,6 +246,7 @@ export function serverToNode(s: Server, siteConfig?: Partial<SiteConfig> | null,
     group: String(s.server_group || '').trim(),
     public_remark: tagsList.join(' · '),
     tagsList,
+    aff_url: parseAffUrl(s.aff_url),
     last_seen: lastSeenSec,
     last_seen_ago: lastSeenAgo,
     metrics: hasReported

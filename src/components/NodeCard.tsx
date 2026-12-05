@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from "react"
-import { BackIcon, InIcon, OutIcon, TagIcon } from "@/components/icons"
+import { BackIcon, CartIcon, InIcon, OutIcon, TagIcon } from "@/components/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
@@ -194,6 +194,23 @@ const Price = memo(function Price({ price, currency, billing_cycle, days, rates,
   )
 })
 
+/** The card's "buy the same" link. It sits inside the clickable card, so its own clicks and keys stay its own. */
+const BuyLink = memo(function BuyLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
+      className="mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-md border text-xs font-medium text-muted-foreground transition-colors outline-none hover:border-ring hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <CartIcon className="size-3.5" />
+      {t("买同款")}
+    </a>
+  )
+})
+
 const CardHead = memo(function CardHead({ node, name, os, virt, arch, days, showExpire, status }: {
   node: Node
   name: string
@@ -364,6 +381,7 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
           {t("还没有接入。在管理后台安装并启动探针。")}
         </p>
       )}
+      {node.aff_url && <BuyLink href={node.aff_url} />}
     </Card>
   )
 })
@@ -388,6 +406,17 @@ export function NodeHead({ node, onBack }: { node: Node; onBack: () => void }) {
         {node.group && <Badge className="font-normal text-muted-foreground">{node.group}</Badge>}
         {node.ipv4Ok && <Badge className="font-normal text-muted-foreground">IPv4</Badge>}
         {node.ipv6Ok && <Badge className="font-normal text-muted-foreground">IPv6</Badge>}
+        {node.aff_url && (
+          <a
+            href={node.aff_url}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="inline-flex min-h-6 items-center gap-1 rounded-md border px-2 text-xs font-medium text-muted-foreground transition-colors outline-none hover:border-ring hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <CartIcon className="size-3.5" />
+            {t("买同款")}
+          </a>
+        )}
       </div>
       <p className="mt-3 text-sm text-muted-foreground">
         {[osName(node.os), node.virt !== "none" ? node.virt : "", node.arch].filter(Boolean).join(" · ") || t("等待首次上报")}

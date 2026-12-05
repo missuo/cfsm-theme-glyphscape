@@ -51,6 +51,8 @@ export type Node = {
   group?: string
   public_remark?: string
   tagsList: string[]
+  /** An http(s) link to buy the same plan, or empty: hubs without the field send none. */
+  aff_url: string
   last_seen: number
   last_seen_ago?: number | null
   metrics: Metrics | null

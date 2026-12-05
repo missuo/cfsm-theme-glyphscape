@@ -162,6 +162,8 @@ describe('CF-Server-Monitor Glyphscape compliance', () => {
 
   it('enforces ping & loss tri-state semantics (false hidden, null timeout, 0 valid)', () => {
     const node = serverToNode(baseServer, { custom_ct_name: '电信', custom_cu_name: '联通', custom_cm_name: '移动', custom_bd_name: 'BGP' })
+    expect(node.aff_url).toBe('')
+    expect(serverToNode({ ...baseServer, aff_url: 'https://example.com/aff?aff=1' }).aff_url).toBe('https://example.com/aff?aff=1')
     const lines = buildNodeProbeLines(node, '')
     // cm is false -> hidden; ct=45, cu=null (Timeout!), bd=0 (valid 0ms!) -> 3 lines
     expect(lines.map((l) => l.name)).toEqual(['电信', '联通', 'BGP'])
